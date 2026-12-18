@@ -215,33 +215,39 @@ export const skillGroups = [
 export const resumeFacts = [
   {
     id: "summary",
-    keywords: ["who", "about", "summary", "profile", "engineer", "introduce", "yourself"],
+    keywords: ["who", "about", "summary", "profile", "engineer", "introduce", "yourself", "experience", "years"],
     answer:
-      "Raghunandan Kumar is a Full Stack and Agentic AI Engineer with 2+ years of hands-on experience building AI-powered and full-stack applications — LLM pipelines, RAG systems, AI agents, semantic memory, and real-time products. He takes AI products from backend architecture and API integration through to production user interfaces.",
+      "Raghunandan Kumar is a software engineer with nearly two years of experience in Python, AI agents and automated data validation. He builds Python pipelines and QA gates that check multi-format data (XLSX, CSV, JSON, XML) and verify AI-generated work through reproducible tests, and works with Git, Docker, PostgreSQL and LLM APIs. Alongside that he ships full-stack AI products: Mindly AI, AI Interview Coach and Cognito.",
   },
   {
     id: "snorkel",
-    keywords: ["current", "snorkel", "job", "role", "work", "company", "experience", "now"],
+    keywords: ["current", "snorkel", "job", "role", "work", "company", "now", "geranium", "production", "eval", "evals", "benchmark"],
     answer:
-      "Since July 2026 he has been an AI Expert at Snorkel AI (contract, remote). He rebuilt 7+ returned tasks from real merged open-source PRs across Python, TypeScript and Rust, and hardened the grading itself: agents could score a perfect 1.0 by printing graded test IDs without running a test, which he fixed with per-run secret tokens injected into test names at verify time.",
+      "Since July 2026 he has been an AI Expert at Snorkel AI (contract, remote, San Francisco). On Project Geranium he created 49 complex, multi-step AI evaluation tasks from scratch: real-world business prompts, supporting Excel, CSV, Word, JSON and XML files, verified answer keys and detailed scoring rubrics. He built Python pipelines that generate consistent test datasets, verify calculations directly from source files and make sure reference answers contain no data leakage, then took each eval through automated model testing, difficulty calibration and human review.",
   },
   {
-    id: "snorkel-audit",
-    keywords: ["oracle", "forgery", "idempotence", "grading", "audit", "forensics", "review", "integrity"],
+    id: "snorkel-refinement",
+    keywords: ["refinement", "quality", "qa", "rubric", "rubrics", "fixed", "reviewed", "audited", "validation", "healthcare", "retail"],
     answer:
-      "At Snorkel AI he runs oracle, base, forgery and idempotence scenarios straight from the packed submission zip to reproduce the real grading environment, catching defects the automated gates scored as passing. One oracle solution was missing 13 of the PR's own test files while still reporting 1.0. He also reviews other contributors' work, once using git forensics — loose objects, missing remote, commit metadata — to show a shipped repo was a fresh git init with a fabricated base commit SHA.",
+      "On Project Geranium's refinement track at Snorkel AI he reviewed and fixed 51 AI evaluation packages across retail trade, healthcare and information to bring them up to production standards. He audited reference answers against raw source documents with Python scripts, correcting calculation mistakes, missing facts and conflicting instructions; rebalanced scoring rubrics so they grade fairly without penalising valid alternative approaches; and ran automated pre-submission validation before writing data-backed review responses.",
+  },
+  {
+    id: "snorkel-sentinel",
+    keywords: ["sentinel", "grading", "grader", "audit", "integrity", "tokens", "forensics", "container", "faked", "cheat", "testing"],
+    answer:
+      "On Project Sentinel Ultra at Snorkel AI he tests the testing system. He re-ran submissions of 14 tasks in the same environment the grading platform uses and caught defects the automated checks had marked as passing. He found that an AI agent could score full marks by printing test names without running any tests, and fixed it with secret per-run tokens so the result can't be faked. Reviewing other contributors' submissions, he proved each issue in a container, once using Git history to show a repository had been created fresh with a fabricated starting commit.",
   },
   {
     id: "outlier",
-    keywords: ["outlier", "trainer", "evaluation", "annotation", "prompt", "safety", "rlhf", "feedback"],
+    keywords: ["outlier", "trainer", "evaluation", "annotation", "prompt", "prompts", "safety", "rlhf", "feedback", "labelling", "labeling"],
     answer:
-      "Since June 2026 he has also worked as an AI Engineer and Trainer at Outlier (freelance, remote). He evaluates LLM responses for accuracy, reasoning quality, instruction following, relevance and safety; trains models through structured feedback and comparative evaluation; designs prompts that surface edge cases and failure patterns; and handles annotation and validation for training datasets.",
+      "From June to July 2026 he worked as an AI Trainer at Outlier (freelance, remote). He evaluated 50 LLM-generated responses for accuracy, reasoning quality, instruction following, relevance and safety; designed and tested 60 complex prompts to find model weaknesses, edge cases and failure patterns; trained models through structured feedback, response correction and comparative evaluation; and handled annotation, labelling and validation for AI training and evaluation datasets.",
   },
   {
     id: "internship",
     keywords: ["tubo", "mi", "intern", "internship", "whatsapp", "swiggy", "blinkit", "reminder", "redis", "daemon", "first"],
     answer:
-      "From April 2025 to May 2026 he was a Software Engineering Intern (AI) at Tubo MI, remote. He engineered a Redis-backed scheduling engine using Sorted Sets and a purpose-built daemon for sub-second reminder execution within a 24-hour window, unified Swiggy, Blinkit and Google APIs behind an AI-agent tool layer with contextual tool selection, and built a WhatsApp Business bot control interface with /help, /reset and /new commands plus Azure Blob Storage file handling.",
+      "From April 2025 to May 2026 he was a Software Engineering Intern (AI) at Tubo MI, remote from India. He engineered a Redis-backed scheduling engine using Sorted Sets and a purpose-built daemon for sub-second reminder execution within a 24-hour window, unified Swiggy, Blinkit and Google APIs behind an AI-agent tool layer with contextual tool selection, and built a WhatsApp Business bot control interface with /help, /reset and /new commands plus Azure Blob Storage file handling.",
   },
   {
     id: "projects",
@@ -269,15 +275,15 @@ export const resumeFacts = [
   },
   {
     id: "skills",
-    keywords: ["skill", "skills", "stack", "technology", "technologies", "language", "languages", "frontend", "backend", "database", "tools"],
+    keywords: ["skill", "skills", "stack", "technology", "technologies", "language", "languages", "frontend", "backend", "database", "tools", "pytest", "python"],
     answer:
-      "Languages: TypeScript, JavaScript, Python, C++, SQL and Golang. Frontend: Next.js, React, Tailwind CSS, CodeMirror 6 and HTML5 Canvas. Backend: Node.js, Express, FastAPI, Django, WebSocket, REST and the WhatsApp Business API. Agentic AI: LangChain, LangGraph, RAG pipelines, prompt engineering, Firecrawl and Inngest. Data: PostgreSQL, Supabase with pgvector, MongoDB, Redis and Convex. Tools: Git, Docker, Azure, AWS, GCP, Clerk and Sentry.",
+      "Languages: TypeScript, JavaScript, Python, C++ and Golang. AI / LLM: LLM API integration, AI agent evaluation, prompt engineering, LangChain, LangGraph, RAG pipelines and Firecrawl. Testing and data quality: software QA for web and mobile (test cases, test data, defect reports), RLHF, pytest, fail-to-pass and pass-to-pass test design, mutation testing, automated data validation and rubric design for AI graders. Frontend: Next.js, React and HTML5 Canvas. Backend: Node.js, Express.js, FastAPI, Django and REST APIs. Databases: PostgreSQL, Supabase (pgvector), MongoDB and Redis. Tools: Git, Jira, PyCharm and Docker.",
   },
   {
     id: "education",
     keywords: ["education", "college", "degree", "university", "graduate", "btech", "study"],
     answer:
-      "He is completing a B.Tech in Information Technology at Guru Ghasidas Vishwavidyalaya in Bilaspur, from December 2022 to April 2026.",
+      "He holds a B.Tech in Information Technology from Guru Ghasidas Vishwavidyalaya, Bilaspur (December 2022 to April 2026).",
   },
   {
     id: "contact",

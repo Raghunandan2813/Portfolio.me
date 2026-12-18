@@ -40,8 +40,6 @@ export default async function Home() {
         <div className="profile-banner">
           <BannerScene />
           <div className="banner-grid" />
-          <span className="banner-code"></span>
-          <div className="banner-copy"><small></small><strong></strong><small></small></div>
         </div>
         <div className="profile-body">
           <div className="avatar-ring" aria-label="Profile photo">
@@ -65,13 +63,13 @@ export default async function Home() {
             <h1 id="profile-name">Raghunandan Kumar <span className="verified" title="Resume verified">✓</span></h1>
             <p className="handle">@raghunandan.dev</p>
           </div>
-          <p className="profile-headline">Full Stack &amp; Agentic AI Engineer · Building production-grade LLM pipelines, RAG systems, multi-agent workflows, and real-time products.</p>
+          <p className="profile-headline">Software &amp; AI Engineer · Building production-grade LLM pipelines, RAG systems, multi-agent workflows, and real-time products.</p>
           <p className="profile-meta"> India  <span>·</span> <a href={`mailto:${CONTACT_EMAIL}`}>Contact info</a></p>
           
           <div className="profile-stats">
-            <div><strong>2+</strong><span>years experience</span></div>
+            <div><strong>~2</strong><span>years experience</span></div>
             <div><strong>3</strong><span>flagship products</span></div>
-            <div><strong>Full stack</strong><span>AI specialization</span></div>
+            <div><strong>Software + AI</strong><span>specialization</span></div>
             <VisitorCounter />
           </div>
         </div>
@@ -82,7 +80,7 @@ export default async function Home() {
           <Reveal as="section" className="feed-card about-post" id="about">
             <header className="post-author">
               <ProfileAvatar className="mini-avatar" size={42} />
-              <div><strong>Raghunandan Kumar</strong><small>Full Stack &amp; Agentic AI Engineer · now</small></div>
+              <div><strong>Raghunandan Kumar</strong><small>Software &amp; AI Engineer · now</small></div>
               <button aria-label="More information">•••</button>
             </header>
             <div className="post-copy">
@@ -164,7 +162,7 @@ export default async function Home() {
               <div className="stack-orbit" aria-label="Core engineering disciplines">
                 <div className="orbit orbit-one"><span>RAG</span><span>Next.js</span></div>
                 <div className="orbit orbit-two"><span>LangGraph</span><span>Postgres</span><span>FastAPI</span></div>
-                <strong>FULL STACK<br /><b>AI</b></strong>
+                <strong>SOFTWARE<br /><b>&amp; AI</b></strong>
               </div>
             </div>
             <div className="skill-matrix">
@@ -240,15 +238,15 @@ export default async function Home() {
         </div>
 
         <aside className="side-column">
-          <Reveal as="section" className="side-card open-card" from="right"><span className="side-icon">◎</span><h3>Open to work</h3><p>Full Stack Engineer, AI Engineer, Agentic AI, or a role combining all three.</p><a href={`mailto:${CONTACT_EMAIL}`}>Start a conversation</a></Reveal>
-          <Reveal as="section" className="side-card" from="right" delay={0.05}><h3>Current</h3><div className="side-role"><span className="has-mark"><Image src="/logos/snorkel-ai.png" alt="Snorkel AI logo" width={34} height={34} /></span><p><strong>AI Expert</strong><small><a className="company-link" href="https://www.linkedin.com/company/snorkel-ai/" target="_blank" rel="noreferrer">Snorkel AI ↗</a> · Since July 2026</small></p></div><div className="side-role"><span className="has-mark"><Image src="/logos/outlier.svg" alt="Outlier logo" width={34} height={34} /></span><p><strong>AI Engineer &amp; Trainer</strong><small><a className="company-link" href="https://www.linkedin.com/company/try-outlier/" target="_blank" rel="noreferrer">Outlier ↗</a> · Remote</small></p></div></Reveal>
+          <Reveal as="section" className="side-card open-card" from="right"><span className="side-icon">◎</span><h3>Open to work</h3><p>Software Engineer, AI Engineer, or a role that combines both.</p><a href={`mailto:${CONTACT_EMAIL}`}>Start a conversation</a></Reveal>
+          <Reveal as="section" className="side-card" from="right" delay={0.05}><h3>Current</h3><div className="side-role"><span className="has-mark"><Image src="/logos/snorkel-ai.png" alt="Snorkel AI logo" width={34} height={34} /></span><p><strong>AI Expert</strong><small><a className="company-link" href="https://www.linkedin.com/company/snorkel-ai/" target="_blank" rel="noreferrer">Snorkel AI ↗</a> · Since July 2026</small></p></div></Reveal>
           <Reveal as="section" className="side-card" from="right" delay={0.1}><h3>Education</h3><div className="education-mark has-mark"><Image src="/logos/ggv-crest.png" alt="Guru Ghasidas Vishwavidyalaya crest" width={56} height={56} /></div><strong>B.Tech, Information Technology</strong><p><a className="company-link" href="https://ggu.ac.in/index" target="_blank" rel="noreferrer">Guru Ghasidas Vishwavidyalaya ↗</a><br />2022 - 2026 · Bilaspur</p></Reveal>
           <Reveal as="section" className="side-card resume-card" from="right" delay={0.15}><span>PDF · 2 pages</span><h3>Recruiter-ready resume</h3><p>Experience, technical stack, product highlights, and education in one download.</p><a href={RESUME_PATH} download={RESUME_FILENAME}>Download resume ↓</a></Reveal>
           <Reveal as="section" className="side-card ask-card" from="right" delay={0.2}><span>✦</span><h3>Short on time?</h3><p>Use the resume chatbot in the corner and ask about skills, projects, or experience.</p></Reveal>
         </aside>
       </div>
 
-      <footer className="social-footer page-shell"><div><span className="footer-photo"><ProfileAvatar size={44} /></span><p><strong>Raghunandan Kumar</strong><small>Full Stack &amp; Agentic AI Engineer</small></p></div><nav><a href="#about">About</a><Link href="/projects">Projects</Link><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><p>© 2026 · Designed and developed by Raghunandan Kumar</p></footer>
+      <footer className="social-footer page-shell"><div><span className="footer-photo"><ProfileAvatar size={44} /></span><p><strong>Raghunandan Kumar</strong><small>Software &amp; AI Engineer</small></p></div><nav><a href="#about">About</a><Link href="/projects">Projects</Link><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><p>© 2026 · Designed and developed by Raghunandan Kumar</p></footer>
     </main>
   );
 }

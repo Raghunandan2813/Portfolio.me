@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { Experience } from "@/lib/experiences";
 import { ExperienceDetails } from "./ExperienceDetails";
 
@@ -20,7 +20,6 @@ import { ExperienceDetails } from "./ExperienceDetails";
 export function ExperienceTabs({ experiences }: { experiences: Experience[] }) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const reduceMotion = useReducedMotion();
 
   const current = experiences[active];
   if (!current) return null;
@@ -99,8 +98,8 @@ export function ExperienceTabs({ experiences }: { experiences: Experience[] }) {
         // Keyed on the role so switching tabs replays the transition rather
         // than mutating text in place, which reads as a glitch.
         key={current.id}
-        initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-        animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, ease: [0.21, 0.6, 0.35, 1] }}
       >
         <div className="exp-panel-head">

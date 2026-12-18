@@ -135,7 +135,7 @@ function Card(faceSrc) {
             letterSpacing: "-1px",
           },
         },
-        "Full Stack & Agentic AI Engineer",
+        "Software & AI Engineer",
       ),
       h(
         "div",

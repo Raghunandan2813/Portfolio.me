@@ -44,9 +44,9 @@ function resolveSiteUrl() {
 export const SITE_URL = normalise(resolveSiteUrl());
 
 export const SITE_NAME = "Raghunandan Kumar";
-export const SITE_TITLE = "Raghunandan Kumar | Full Stack & Agentic AI Engineer";
+export const SITE_TITLE = "Raghunandan Kumar | Software & AI Engineer";
 export const SITE_DESCRIPTION =
-  "Raghunandan Kumar is a Full Stack and Agentic AI Engineer building production-grade LLM pipelines, RAG systems, multi-agent workflows, and real-time products.";
+  "Raghunandan Kumar is a Software and AI Engineer building production-grade LLM pipelines, RAG systems, multi-agent workflows, and real-time products.";
 
 export const CONTACT_EMAIL = "raghu9555k@gmail.com";
 export const LINKEDIN_URL =
@@ -87,7 +87,7 @@ export const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Raghunandan Kumar — Full Stack & Agentic AI Engineer",
+  alt: "Raghunandan Kumar — Software & AI Engineer",
 };
 
 /**

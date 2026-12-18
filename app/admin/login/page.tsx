@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { adminEmail, createClient, getAdmin, requestOrigin, supabaseConfigured } from "@/lib/auth";
 import { LoginForm, PasswordForm, ResetForm } from "./LoginForm";
 
 // Never index the admin area.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
+
+/**
+ * True when Supabase itself could not be reached, as opposed to rejecting the
+ * request. A paused free-tier project has no DNS record at all, so every call
+ * fails before reaching Supabase; reporting that as "wrong password" sent the
+ * hunt to the credentials when the project was simply asleep.
+ */
+function supabaseUnreachable(error: unknown) {
+  return isAuthRetryableFetchError(error);
+}
 
 export default async function LoginPage({
   searchParams,
@@ -50,7 +61,7 @@ export default async function LoginPage({
       console.error(
         `Password sign-in failed: status=${signInError.status} code=${signInError.code} message=${signInError.message}`,
       );
-      redirect("/admin/login?error=credentials");
+      redirect(`/admin/login?error=${supabaseUnreachable(signInError) ? "unreachable" : "credentials"}`);
     }
     redirect("/admin");
   }
@@ -77,7 +88,9 @@ export default async function LoginPage({
     console.error(
       `Magic link send failed: status=${sendError.status} code=${sendError.code} message=${sendError.message}`,
     );
-    const reason = /rate|limit|seconds/i.test(sendError.message)
+    const reason = supabaseUnreachable(sendError)
+      ? "unreachable"
+      : /rate|limit|seconds/i.test(sendError.message)
       ? "rate"
       : /signup|not allowed|disabled/i.test(sendError.message)
         ? "signups"
@@ -109,7 +122,12 @@ export default async function LoginPage({
     console.error(
       `Reset email failed: status=${resetError.status} code=${resetError.code} message=${resetError.message}`,
     );
-    redirect(`/admin/login?error=${/rate|limit|seconds/i.test(resetError.message) ? "rate" : "send"}`);
+    const reason = supabaseUnreachable(resetError)
+      ? "unreachable"
+      : /rate|limit|seconds/i.test(resetError.message)
+        ? "rate"
+        : "send";
+    redirect(`/admin/login?error=${reason}`);
   }
 
   return (
@@ -119,6 +137,13 @@ export default async function LoginPage({
         <h1>Sign in</h1>
 
         {error === "denied" && <p className="admin-error">That address cannot sign in.</p>}
+        {error === "unreachable" && (
+          <p className="admin-error">
+            Can&apos;t reach Supabase, so sign-in is impossible right now. Free-tier projects are
+            paused after a week without activity: open the Supabase dashboard and restore the
+            project.
+          </p>
+        )}
         {error === "credentials" && (
           <p className="admin-error">
             Wrong email or password. If you have never set one, create the user under

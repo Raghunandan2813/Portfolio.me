@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { Project } from "../data/portfolio";
 import { useIsNarrow } from "./useIsNarrow";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 /**
  * Projects as cards in a wallet.
@@ -50,7 +51,7 @@ const MAX_VISIBLE_DEPTH = 4;
 export function ProjectWallet({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const narrow = useIsNarrow();
 
   const count = projects.length;

@@ -33,7 +33,7 @@ export function ProfileAvatar({
     <span className={className}>
       <Image
         src={PROFILE_PHOTO}
-        alt={`${SITE_NAME}, ${"Full Stack & Agentic AI Engineer"}`}
+        alt={`${SITE_NAME}, ${"Software & AI Engineer"}`}
         width={size}
         height={size}
         priority={priority}

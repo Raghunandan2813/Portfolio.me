@@ -61,8 +61,8 @@ for (const [index, project] of projects.entries()) {
     values
       (${project.slug}, ${project.title}, ${project.shortTitle ?? ""}, ${project.category ?? ""},
        ${project.tagline ?? ""}, ${project.summary ?? ""}, ${project.problem ?? ""},
-       ${project.solution ?? ""}, ${JSON.stringify(project.highlights ?? [])}::jsonb,
-       ${JSON.stringify(project.stack ?? [])}::jsonb, ${project.liveUrl ?? null},
+       ${project.solution ?? ""}, ${sql.json(project.highlights ?? [])},
+       ${sql.json(project.stack ?? [])}, ${project.liveUrl ?? null},
        ${project.githubUrl ?? ""}, ${project.demoVideo ?? null}, ${project.demoPoster ?? null},
        ${project.demoLength ?? null}, ${project.accent ?? "violet"}, ${index})
   `;

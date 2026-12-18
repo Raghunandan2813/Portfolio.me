@@ -1,6 +1,6 @@
 # Raghunandan Kumar — Portfolio
 
-Personal portfolio and case-study site for a Full Stack & Agentic AI Engineer.
+Personal portfolio and case-study site for a Software & AI Engineer.
 Next.js App Router on Vercel, with Supabase Postgres and Drizzle ORM.
 
 ## Stack

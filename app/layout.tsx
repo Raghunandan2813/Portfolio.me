@@ -5,6 +5,7 @@ import { CursorCat } from "./components/CursorCat";
 import { ResumeChat } from "./components/ResumeChat";
 import { SiteNav } from "./components/SiteNav";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { MotionProvider } from "./components/MotionProvider";
 import {
   CONTACT_EMAIL,
   GITHUB_PROFILE_URL,
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   keywords: [
     "Raghunandan Kumar",
-    "Full-stack Developer",
+    "Software Engineer",
     "AI Engineer",
     "Agentic AI",
     "Next.js Developer",
@@ -100,7 +101,7 @@ const personSchema = {
   alternateName: "Raghunandan",
   givenName: "Raghunandan",
   familyName: "Kumar",
-  jobTitle: "Full Stack and Agentic AI Engineer",
+  jobTitle: "Software and AI Engineer",
   description: SITE_DESCRIPTION,
   url: SITE_URL,
   mainEntityOfPage: SITE_URL,
@@ -172,13 +173,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          {/* Sunlight carried from the banner down to the footer in light mode. */}
-          <div className="sun-shine" aria-hidden="true" />
-          <SiteNav />
-          {children}
-          <ResumeChat />
-          <BirdFlight />
-          <CursorCat />
+          <MotionProvider>
+            {/* Sunlight carried from the banner down to the footer in light mode. */}
+            <div className="sun-shine" aria-hidden="true" />
+            <SiteNav />
+            {children}
+            <ResumeChat />
+            <BirdFlight />
+            <CursorCat />
+          </MotionProvider>
         </ThemeProvider>
         <script
           type="application/ld+json"

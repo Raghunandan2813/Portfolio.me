@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -13,6 +12,7 @@ import type { Project } from "../data/portfolio";
 import { Carousel } from "./Carousel";
 import { ProjectMedia } from "./ProjectMedia";
 import { useIsNarrow } from "./useIsNarrow";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 /**
  * Bento archive for the projects page.
@@ -41,7 +41,7 @@ function Tile({
   span: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const narrow = useIsNarrow();
   // Parallax is dropped on phones: a tile fills the viewport there, so the
   // media drifting inside it reads as the layout wobbling rather than depth,
@@ -67,8 +67,8 @@ function Tile({
     <motion.article
       ref={ref}
       className={`bento-tile ${span} ${project.accent} ${featured ? "is-featured" : ""}`}
-      initial={reduceMotion ? undefined : { opacity: 0, y: narrow ? 22 : 42, scale: narrow ? 1 : 0.97 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: narrow ? 22 : 42, scale: narrow ? 1 : 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: narrow ? 0.08 : 0.18 }}
       transition={
         narrow
@@ -109,7 +109,7 @@ function Tile({
 }
 
 export function ProjectBento({ projects }: { projects: Project[] }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const narrow = useIsNarrow();
   const ref = useRef<HTMLDivElement>(null);
 

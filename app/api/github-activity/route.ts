@@ -106,7 +106,7 @@ function levelFromCount(count: number) {
   return 4;
 }
 
-/** Public-only fallback for when no token is configured. */
+/** Public-only fallback: no token, or no full calendar fresh or stored. */
 async function fetchPublicEventCounts(): Promise<DayMap> {
   const response = await githubFetch(
     `/users/${GITHUB_USERNAME}/events/public?per_page=100`,
@@ -124,19 +124,6 @@ async function fetchPublicEventCounts(): Promise<DayMap> {
     days[date] = { count, level: levelFromCount(count) };
   }
   return days;
-}
-
-async function fetchActivity(): Promise<DayMap> {
-  if (!readEnv("GITHUB_TOKEN")) return fetchPublicEventCounts();
-
-  try {
-    return await fetchFullCalendar();
-  } catch (error) {
-    // Most likely a token without read:user. Degrade to public data rather
-    // than showing an empty calendar.
-    console.error("Contribution calendar unavailable, falling back to public events", error);
-    return fetchPublicEventCounts();
-  }
 }
 
 /**
@@ -166,8 +153,18 @@ function buildDays(days: DayMap) {
 }
 
 export async function GET() {
-  const hasToken = Boolean(readEnv("GITHUB_TOKEN"));
-  const result = await cachedJson(cacheKey(hasToken), CACHE_TTL_SECONDS, fetchActivity);
+  /**
+   * Preference order: a fresh full calendar, then the last full calendar that
+   * was stored, and only then public events. When the token dies (expired,
+   * revoked, or missing read:user) the stale full calendar is still the
+   * better picture: public events cover a few weeks of public activity, so
+   * storing them under the "full" key, as the previous in-fetch fallback
+   * did, overwrote a year of history with an almost empty grid.
+   */
+  const result =
+    (readEnv("GITHUB_TOKEN")
+      ? await cachedJson(cacheKey(true), CACHE_TTL_SECONDS, fetchFullCalendar)
+      : null) ?? (await cachedJson(cacheKey(false), CACHE_TTL_SECONDS, fetchPublicEventCounts));
   const days = buildDays(result?.value ?? {});
 
   return Response.json(

@@ -1,10 +1,11 @@
 "use client";
 
 import { Fragment, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import type { Project } from "../data/portfolio";
 import { ProjectWallet } from "./ProjectWallet";
 import { useIsNarrow } from "./useIsNarrow";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 /**
  * Projects hero.
@@ -35,7 +36,7 @@ export function ProjectsHero({
   resumePath: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const narrow = useIsNarrow();
   // Scroll-linked drift is dropped on phones: the wallet spans the full column
   // there, so shifting it as you scroll reads as the layout sliding rather than
@@ -62,8 +63,8 @@ export function ProjectsHero({
     <motion.section
       ref={ref}
       className="projects-hero"
-      initial={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
-      animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.7, ease: [0.21, 0.6, 0.35, 1] }}
     >
       <div className="hero-inner">
@@ -79,8 +80,8 @@ export function ProjectsHero({
               <Fragment key={`${word}-${index}`}>
                 <motion.span
                   className={index >= 2 ? "hero-word muted-word" : "hero-word"}
-                  initial={reduceMotion ? undefined : { opacity: 0, y: 26 }}
-                  animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 26 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.12 + index * 0.07, duration: 0.5, ease: [0.21, 0.6, 0.35, 1] }}
                 >
                   {word}
@@ -91,8 +92,8 @@ export function ProjectsHero({
           </h1>
 
           <motion.p
-            initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
-            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
           >
             Full case studies covering the problem, system design, core
@@ -102,8 +103,8 @@ export function ProjectsHero({
 
           <motion.div
             className="hero-actions"
-            initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
-            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.5 }}
           >
             <a className="primary-action" href="#case-studies">
@@ -118,8 +119,8 @@ export function ProjectsHero({
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={reduceMotion ? undefined : { opacity: 0, y: 14 }}
-                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.72 + index * 0.08, duration: 0.45 }}
               >
                 <strong>{stat.value}</strong>

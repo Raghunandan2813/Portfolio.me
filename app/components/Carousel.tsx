@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 /**
  * Scroll-snap carousel.
@@ -28,7 +28,7 @@ export function Carousel({
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   const count = children.length;
   const many = count > 1;

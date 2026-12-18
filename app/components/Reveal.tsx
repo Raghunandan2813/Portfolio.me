@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 import { useIsNarrow } from "./useIsNarrow";
 
@@ -56,15 +56,13 @@ export function Reveal({
   as = "div",
   id,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
   const narrow = useIsNarrow();
   const MotionTag = motion[as];
 
-  // Respect the OS setting: no travel, no fade, no delay.
-  if (reduceMotion) {
-    const Tag = as;
-    return <Tag className={className} id={id}>{children}</Tag>;
-  }
+  // No reduced-motion branch here: rendering a different element when the OS
+  // asks for less motion made the browser's first render disagree with the
+  // server's, which left every section stuck at opacity 0. MotionProvider
+  // sets reducedMotion="user", so Motion drops the travel and keeps the fade.
 
   // Note: `narrow` is false during SSR and corrects on hydration, but Motion
   // only applies a variant on a state change — so elements still below the
@@ -113,10 +111,7 @@ export function RevealGroup({
   stagger?: number;
   amount?: number;
 }) {
-  const reduceMotion = useReducedMotion();
   const narrow = useIsNarrow();
-
-  if (reduceMotion) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
@@ -148,14 +143,8 @@ export function RevealItem({
   /** Match the tag the stylesheet expects, e.g. `.experience-list > article`. */
   as?: "div" | "article" | "li";
 }) {
-  const reduceMotion = useReducedMotion();
   const narrow = useIsNarrow();
   const MotionTag = motion[as];
-
-  if (reduceMotion) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
     <MotionTag

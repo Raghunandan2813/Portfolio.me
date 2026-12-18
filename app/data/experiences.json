@@ -1,0 +1,95 @@
+[
+  {
+    "company": "Snorkel AI",
+    "role": "AI Expert",
+    "monogram": "S",
+    "logoUrl": "/logos/snorkel-ai.png",
+    "linkedinUrl": "https://www.linkedin.com/company/snorkel-ai/",
+    "date": "July 2026 - Present",
+    "location": "Remote · San Francisco, California",
+    "current": true,
+    "description": null,
+    "points": [
+      "Project Geranium (production): created 49 complex, multi-step AI evaluation tasks from scratch, including real-world business prompts, supporting data files (Excel, CSV, Word, JSON, XML), verified answer keys and detailed scoring rubrics.",
+      "Built automated Python pipelines to generate consistent test datasets, verify calculations directly from source files, and ensure reference answers contained no data leakage.",
+      "Developed automated quality-check scripts to catch formatting errors, ambiguous instructions, AI-generated phrasing and scoring flaws before final submission.",
+      "Took each eval through automated model testing (including confirming that a reference solution passes the checks), difficulty calibration and human review, so every benchmark reliably tested AI reasoning.",
+      "Project Geranium (refinement): reviewed and fixed 51 AI evaluation packages across industries (retail trade, healthcare, information) to bring them up to production quality standards.",
+      "Audited reference answers against raw source documents using Python scripts, correcting calculation mistakes, missing facts and conflicting instructions.",
+      "Rewrote and balanced scoring rubrics so requirements were graded fairly and objectively, without penalizing valid alternative approaches.",
+      "Ran automated pre-submission validation checks and wrote clear, data-backed review responses to get revised evals approved.",
+      "Project Sentinel Ultra (testing the testing system): re-ran submissions of 14 tasks in the same environment the grading platform uses, and caught defects that the automated checks had marked as passing.",
+      "Found that an AI agent could score full marks by printing test names without running any tests, and fixed it with secret per-run tokens so the result can't be faked.",
+      "Reviewed other contributors' submissions and proved each issue in a container, including using Git history to show that one repository had been created fresh with a fabricated starting commit."
+    ],
+    "skills": [
+      "Python",
+      "AI evaluation (evals)",
+      "Scoring rubric design",
+      "Automated data validation",
+      "Excel / CSV / Word / JSON / XML",
+      "pytest",
+      "Test design",
+      "Docker",
+      "Git"
+    ],
+    "sortOrder": 0
+  },
+  {
+    "company": "Outlier",
+    "role": "AI Trainer",
+    "monogram": "O",
+    "logoUrl": "/logos/outlier.svg",
+    "linkedinUrl": "https://www.linkedin.com/company/try-outlier/",
+    "date": "June 2026 - July 2026",
+    "location": "Remote · San Francisco, USA",
+    "current": false,
+    "description": null,
+    "points": [
+      "Evaluated 50 LLM-generated responses for accuracy, reasoning quality, instruction following, relevance, and safety.",
+      "Trained AI models through structured feedback, response correction, and comparative evaluation to improve reasoning and output quality.",
+      "Designed and tested 60 complex prompts to identify model weaknesses, edge cases, and failure patterns across different scenarios.",
+      "Performed high-quality data annotation, labelling, and validation for AI training and evaluation datasets."
+    ],
+    "skills": [
+      "Large Language Models (LLMs)",
+      "RLHF",
+      "Prompt Engineering",
+      "Model Evaluation",
+      "Data Annotation and Labeling",
+      "AI Safety",
+      "Response Quality Assessment",
+      "Edge-Case Testing"
+    ],
+    "sortOrder": 1
+  },
+  {
+    "company": "Tubo MI",
+    "role": "Software Engineering Intern (AI)",
+    "monogram": "T",
+    "logoUrl": null,
+    "linkedinUrl": null,
+    "date": "April 2025 - May 2026",
+    "location": "Remote · India",
+    "current": false,
+    "description": null,
+    "points": [
+      "Engineered a Redis-backed scheduling engine using Sorted Sets and a purpose-built daemon, achieving sub-second reminder execution for workflows limited to a 24-hour window.",
+      "Unified Swiggy food delivery and dining, Blinkit grocery services, and Google APIs within an AI-agent tool layer that supports contextual tool selection and user-driven routing.",
+      "Developed a WhatsApp Business bot control interface with /help, /reset, and /new commands, while enabling environment-based runtime configuration to simplify deployment and initialization.",
+      "Enhanced the WhatsApp agent pipeline with Azure Blob Storage–based file handling and support for managing message reactions."
+    ],
+    "skills": [
+      "Redis (Sorted Sets)",
+      "WhatsApp Business API",
+      "Azure Blob Storage",
+      "Google APIs",
+      "Swiggy and Blinkit APIs",
+      "RESTful APIs",
+      "Agentic AI Tool Calling",
+      "Background Daemons",
+      "Environment-Based Configuration"
+    ],
+    "sortOrder": 2
+  }
+]
